@@ -26,7 +26,7 @@
     }
 
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
+    html { scroll-behavior:smooth; overflow-x:hidden; }
     body {
       background:var(--cream); color:var(--text);
       font-family:'Jost',sans-serif; font-weight:300;
@@ -475,6 +475,28 @@
       .ft-grid { grid-template-columns:1fr; }
       .hero-acts { flex-direction:column; }
       .hero-badges { gap:16px; }
+
+      /* Fix 4: hide cursor on mobile */
+      .cursor, .cursor-ring { display:none !important; }
+      body { cursor:auto; }
+
+      /* Fix 3: stack footer bottom */
+      .ft-btm { flex-direction:column; gap:8px; text-align:center; }
+
+      /* Fix: abt-float position so it doesn't bleed off-screen */
+      .abt-float { left:10px; }
+
+      /* Fix: modal and form padding on mobile */
+      .svc-modal { padding:28px 20px; }
+      .bk-form { padding:24px; }
+
+      /* Fix: pkg-grid single column on mobile */
+      .pkg-grid { grid-template-columns:1fr; max-width:100%; }
+
+      /* Fix: svc-grid fully single column on very small screens */
+      @media(max-width:400px){
+        .svc-grid { grid-template-columns:1fr; }
+      }
     }
   </style>
 </head>
